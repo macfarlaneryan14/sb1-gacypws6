@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Login</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Testing Sandbox Login</h1>
+    <div id="result"></div>
+    <script>
+        const supabase = window.supabase.createClient(
+            'https://jwfsfpxoxhkpvdhjdwnk.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp3ZnNmcHhveGhrcHZkaGpkd25rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU1NTY2MjAsImV4cCI6MjA4MTEzMjYyMH0.InItDToPNFPPRq57AB6BOQzwwxHJWahqxjRhIweK60Y'
+        );
+
+        async function testLogin() {
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: 'test.user@trimco.com',
+                password: 'test123'
+            });
+
+            document.getElementById('result').innerHTML = `
+                <pre>
+Data: ${JSON.stringify(data, null, 2)}
+Error: ${JSON.stringify(error, null, 2)}
+                </pre>
+            `;
+        }
+
+        testLogin();
+    </script>
+</body>
+</html>
